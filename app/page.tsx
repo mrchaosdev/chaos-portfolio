@@ -11,77 +11,22 @@ import {
   ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
-  Blocks,
   Check,
-  Code2,
   Copy,
-  Database,
-  Globe2,
-  Layers3,
   Menu,
   Pause,
   Play,
-  ServerCog,
   X,
 } from "lucide-react";
-import { contactLinks, langLoopItems, libLoopItems } from "@/components/data";
+import { contactLinks } from "@/components/data";
 import SelectedWork from "@/components/SelectedWork";
 import { StackIcon } from "@/components/ui/StackIcon";
 import Web3Orbit from "@/components/Web3Orbit";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const web2Expertise = [
-  {
-    icon: Code2,
-    title: "Interfaces people understand.",
-    label: "01 / FRONTEND",
-    copy: "Accessible, responsive product interfaces with predictable interactions and the details users rely on.",
-    stack: ["React", "Next.js", "TypeScript"],
-  },
-  {
-    icon: ServerCog,
-    title: "Backends built for real work.",
-    label: "02 / SYSTEMS",
-    copy: "Typed APIs, durable data models and admin workflows that remain understandable as the product grows.",
-    stack: [".NET 8", "Node.js", "PostgreSQL"],
-  },
-  {
-    icon: Database,
-    title: "From data to shipped product.",
-    label: "03 / DELIVERY",
-    copy: "Data, deployment and product decisions joined into one practical system—not a pile of disconnected features.",
-    stack: ["PostgreSQL", "Vercel", "i18next"],
-  },
-];
-
-const web3Expertise = [
-  {
-    icon: Globe2,
-    title: "On-chain. Human-first.",
-    label: "01 / WALLET UX",
-    copy: "Wallet connections, signatures and transaction states translated into actions people can understand and trust.",
-    stack: ["wagmi", "WalletConnect", "Ethereum"],
-  },
-  {
-    icon: Layers3,
-    title: "Evidence before narrative.",
-    label: "02 / ONCHAIN DATA",
-    copy: "Protocol and market signals connected to inspectable evidence, with risk and confidence kept visible.",
-    stack: ["Nansen", "PostgreSQL", "AI SDK"],
-  },
-  {
-    icon: Blocks,
-    title: "Protocol complexity, product clarity.",
-    label: "03 / WEB3 FRONTEND",
-    copy: "Fast, expressive interfaces that preserve what is powerful about Web3 without exposing every rough edge.",
-    stack: ["Next.js", "Solidity", "IPFS"],
-  },
-];
-
-const web2Stack = [".NET 8", "PostgreSQL", "React", "Next.js", "TypeScript", "Node.js", "Python", "Tailwind", "i18next", "Socket.IO", "Vercel"];
-const web3Stack = ["Ethereum", "Solidity", "wagmi", "WalletConnect", "IPFS", "React", "Next.js", "TypeScript", "GSAP", "WebGL", "Three.js", "AI"];
-const completeStack = Array.from(new Set([...langLoopItems, ...libLoopItems, "i18next", "Socket.IO"]));
+const web3Stack = ["Ethereum", "Solidity", "wagmi", "WalletConnect", "React", "Next.js", "TypeScript"];
+const web2Stack = ["React", "TypeScript", "Next.js", "GSAP"];
 
 function FlowPattern({ className = "" }: { className?: string }) {
   return (
@@ -122,12 +67,12 @@ function Portrait({ dark }: { dark: boolean }) {
       <div className="identity-label label-top">
         <i />
         <span>
-          {dark ? "PROTOCOLS INTO PRODUCTS" : "SYSTEMS INTO PRODUCTS"}<strong>{dark ? "WEB3 / FRONTEND & ONCHAIN UX" : "WEB2 / FULLSTACK PRODUCT ENGINEERING"}</strong>
+          {dark ? "CHAOSPAY / EOS" : "NHỊP / CHAOS UI"}<strong>{dark ? "WEB3" : "WEB2"}</strong>
         </span>
       </div>
       <div className="identity-label label-bottom">
         <span>
-          {dark ? "ONCHAIN SIGNAL." : "PRODUCT CLARITY."}<strong>{dark ? "WITHOUT THE NOISE." : "BACKED BY SOLID SYSTEMS."}</strong>
+          {dark ? "ECOSYSTEM" : "DLICOM"}<strong>{dark ? "ARC TESTNET" : "BROWSER GAME"}</strong>
         </span>
         <span className="identity-cross">+</span>
       </div>
@@ -174,6 +119,21 @@ export default function Home() {
   useEffect(() => {
     document.documentElement.dataset.motion = paused ? "paused" : "playing";
   }, [paused]);
+  useEffect(() => {
+    const node = root.current;
+    if (!node || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const move = (event: PointerEvent) => {
+      node.style.setProperty("--ui-x", ((event.clientX / window.innerWidth) - 0.5).toFixed(3));
+      node.style.setProperty("--ui-y", ((event.clientY / window.innerHeight) - 0.5).toFixed(3));
+    };
+    window.addEventListener("pointermove", move);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      node.style.removeProperty("--ui-x");
+      node.style.removeProperty("--ui-y");
+    };
+  }, [paused]);
   useGSAP(
     () => {
       if (paused) return;
@@ -194,7 +154,7 @@ export default function Home() {
           );
         gsap.utils
           .toArray<HTMLElement>(
-            ".studio-section-heading, .project-story, .repo-index, .about-text, .expertise-item, .contact-inner",
+            ".studio-section-heading, .project-story, .repo-index, .about-text, .contact-inner",
           )
           .forEach((element) => {
             gsap.from(element, {
@@ -247,8 +207,6 @@ export default function Home() {
     copyTimer.current = setTimeout(() => setCopyState(""), 3500);
   };
   const activeStack = dark ? web3Stack : web2Stack;
-  const bridgeStack = completeStack.filter((item) => !activeStack.some((active) => active.toLowerCase() === item.toLowerCase()));
-  const expertise = dark ? web3Expertise : web2Expertise;
 
   return (
     <div className={`studio ${dark ? "web3-world" : "web2-world"}`} ref={root}>
@@ -280,7 +238,7 @@ export default function Home() {
             </span>
             <span className="brand-copy">
               <b>CHAOS</b>
-              <small>{dark ? "PROTOCOL STUDIO" : "PRODUCT STUDIO"}</small>
+              <small>{dark ? "WEB3" : "WEB2"}</small>
             </span>
           </a>
           <nav
@@ -296,7 +254,7 @@ export default function Home() {
           <div className="nav-tools">
             <span className="nav-status">
               <i />
-              <span><small>CURRENT MODE</small>{dark ? "WEB3 / ONCHAIN" : "WEB2 / FULLSTACK"}</span>
+              <span><small>SHOWING</small>{dark ? "WEB3" : "WEB2"}</span>
             </span>
             <div className="nav-controls">
               <button
@@ -309,7 +267,8 @@ export default function Home() {
               <button
                 className={`world-toggle ${dark ? "is-web3" : "is-web2"}`}
                 onClick={toggleTheme}
-                aria-label={`Switch to ${dark ? "Web2 light" : "Web3 dark"} theme`}
+                aria-label={`Switch to ${dark ? "Web2" : "Web3"}`}
+                aria-pressed={dark}
               >
                 <span className="world-toggle-option">WEB2</span>
                 <span className="world-toggle-option">WEB3</span>
@@ -332,42 +291,42 @@ export default function Home() {
         <section className="studio-hero wrap" id="top">
           <div className="hero-text">
             <div className="eyebrow">
-              <span className="signal-dot" /> {dark ? "WEB3 / FRONTEND & ONCHAIN UX" : "WEB2 / FULLSTACK PRODUCT ENGINEER"}
+              <span className="signal-dot" /> {dark ? "WEB3" : "WEB2"}
             </div>
             <h1>
               <span className="headline-line">
-                <span>{dark ? "WEB3." : "WEB2."}</span>
+                <span>{dark ? "CHAOSPAY." : "WEB2."}</span>
               </span>
               <span className="headline-line">
-                <span>{dark ? "OWN THE" : "BUILT"}</span>
+                <span>{dark ? "PROOFPULSE." : "NHỊP."}</span>
               </span>
               <span className="headline-line headline-accent">
-                <span>{dark ? "CHAIN." : "CLEAR."}</span>
+                <span>{dark ? "EOS." : "CHAOS UI."}</span>
               </span>
               <span className="headline-line">
-                <span>
-                  {dark ? "LOSE THE FRICTION" : "MADE TO LAST"}<span className="headline-period">.</span>
-                </span>
+                <span>{dark ? "ECOSYSTEM." : "DLICOM."}</span>
               </span>
             </h1>
             <p className="hero-intro">
-              {dark ? <>I build <strong>human-first Web3 interfaces</strong> for wallets, onchain data and payments—without hiding what matters.</> : <>I build <strong>clear, dependable Web2 products</strong> from interface to API and database.</>}
+              {dark
+                ? "Four public Web3 builds. The switch up top turns on the Web2 ones."
+                : "Three public Web2 builds. The switch up top turns on the Web3 ones."}
             </p>
             <p className="hero-detail">
-              {dark ? "Wallet flows. Protocol dashboards. Onchain research." : "React & Next.js frontends. .NET APIs. PostgreSQL systems."}
-              <br />
-              {dark ? "Made legible, responsive and ready to use." : "Built around real users and maintainable delivery."}
+              {dark
+                ? "USDC payments, a wallet-flow lookup, an address observer on Robinhood testnet, and an Arc testnet app."
+                : "A phone task app, a React component library, and a browser game."}
             </p>
             <div className="hero-buttons">
               <a className="studio-button primary" href="#work">
-                {dark ? "Explore Web3 work" : "Explore product work"} <ArrowDownRight size={18} />
+                See the builds <ArrowDownRight size={18} />
               </a>
               <a className="plain-link" href={`mailto:${contactLinks.email}`}>
                 Let’s talk <ArrowUpRight size={17} />
               </a>
             </div>
             <div className="hero-footnote">
-              <span className="handwritten">{dark ? "Protocol-native. Product-minded." : "Simple outside. Solid underneath."}</span>
+              <span className="handwritten">Source is on GitHub.</span>
               <span className="note-line" />
               <span className="tiny-label">
                 SCROLL TO EXPLORE <ArrowDown size={13} />
@@ -376,11 +335,12 @@ export default function Home() {
           </div>
           <Portrait dark={dark} />
         </section>
+        <SelectedWork web3={dark} />
         <section className="stack-system wrap" id="stack">
           <div className="stack-system-heading">
-            <span className="tiny-label">{dark ? "WEB3 / ACTIVE STACK" : "WEB2 / ACTIVE STACK"}</span>
-            <h2>{dark ? "Protocol tools up front." : "Product systems up front."}</h2>
-            <p>{dark ? "The chain-facing stack I use to turn protocols into usable products." : "The fullstack foundation I use for interfaces, APIs, data and delivery."}</p>
+            <span className="tiny-label">{dark ? "WEB3" : "WEB2"}</span>
+            <h2>Used on these builds.</h2>
+            <p>{dark ? "ChaosPay, ProofPulse, EoS, Chaos Ecosystem." : "Nhịp, Chaos UI, Dlicom."}</p>
           </div>
           <div className="stack-primary">
             {activeStack.map((item, index) => (
@@ -391,33 +351,25 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <div className="stack-bridge">
-            <span>ALSO IN THE TOOLBOX</span>
-            <div>{bridgeStack.map((item) => <span key={item}><StackIcon name={item} />{item}</span>)}</div>
-          </div>
         </section>
-        <SelectedWork dark={dark} />
         <section className="studio-about section-space" id="about">
           <div className="wrap about-grid">
-            <div className={`about-art ${dark ? "web3-about-art" : "web2-about-art"}`}>
+            <div className={`about-art ${dark ? "web3-about-art" : ""}`}>
               {dark ? <Web3Orbit paused={paused} /> : <FlowPattern />}
-              <span className="about-art-label">{dark ? "PROTOCOL, MEET PRODUCT." : "COMPLEXITY, MEET CLARITY."}</span>
-              {!dark && <span className="about-art-plus">✳</span>}
+              <span className="about-art-label">{dark ? "ARC / WALLETS" : "APPS / INTERFACES"}</span>
             </div>
             <div className="about-text">
-              <span className="tiny-label">
-                02 / {dark ? "THE BUILDER BEHIND THE PROTOCOL UI" : "THE ENGINEER BEHIND THE PRODUCT"}
-              </span>
+              <span className="tiny-label">{dark ? "WEB3" : "WEB2"}</span>
               <h2>
-                {dark ? "Onchain can feel new." : "Good products feel simple."}
-                <br />
-                <span>{dark ? "It shouldn’t feel confusing." : "Strong systems make that possible."}</span>
+                {dark ? "Screens for wallets and contracts." : "Apps, a component library, a game."}
               </h2>
               <p>
-                {dark ? "I’m Chaos — a Web3 frontend developer working across wallet UX, onchain research and crypto-native payments." : "I’m Chaos — a fullstack product engineer working from polished React interfaces through .NET APIs and PostgreSQL data."}
+                {dark
+                  ? "I’m Chaos. The public Web3 work on this page is ChaosPay, ProofPulse, EoS, and Chaos Ecosystem."
+                  : "Same person. Nhịp, Chaos UI, and Dlicom Attack are the public Web2 builds."}
               </p>
               <p>
-                {dark ? "I translate signatures, chain state and protocol data into clear states and confident actions, while keeping the evidence visible." : "I care about the unglamorous parts too: maintainable architecture, admin flows, localization, deployment and the reliability a real product needs."}
+                GitHub is linked on each project. Private repos are not listed here.
               </p>
               <a
                 className="plain-link"
@@ -425,34 +377,9 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                See what I’m building <ArrowUpRight size={17} />
+                GitHub <ArrowUpRight size={17} />
               </a>
-              <div className="about-signoff">
-                <span className="handwritten">
-                  Always curious, always building.
-                </span>
-                <span>— Chaos</span>
-              </div>
             </div>
-          </div>
-        </section>
-        <section className="studio-expertise wrap section-space" id="expertise">
-          <div className="section-eyebrow">
-            <span>03 / {dark ? "WEB3 CAPABILITIES" : "WEB2 CAPABILITIES"}</span>
-            <span>{dark ? "FROM WALLET CONNECTION TO VERIFIED STATE" : "FROM THE FIRST PIXEL TO THE LAST ENDPOINT"}</span>
-          </div>
-          <div className="expertise-grid">
-            {expertise.map(({ icon: Icon, title, label, copy, stack }) => (
-              <article className="expertise-item" key={label}>
-                <div className="expertise-icon">
-                  <Icon size={25} strokeWidth={1.4} />
-                </div>
-                <span className="tiny-label">{label}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-                <div className="expertise-stack">{stack.join(" / ")}</div>
-              </article>
-            ))}
           </div>
         </section>
         <section className="studio-contact wrap" id="contact">
@@ -467,12 +394,12 @@ export default function Home() {
             </div>
             <FlowPattern className="contact-pattern" />
             <span className="tiny-label">
-              04 / {dark ? "BUILD THE NEXT ONCHAIN EXPERIENCE" : "BUILD THE NEXT USEFUL PRODUCT"}
+              {dark ? "WEB3" : "WEB2"}
             </span>
             <h2>
-              {dark ? "Have a protocol" : "Have a product"}
+              {dark ? "A wallet or payment screen?" : "An app or an interface?"}
               <br />
-              in mind? <span>Let’s build it.</span>
+              <span>Email me.</span>
             </h2>
             <div className="contact-actions">
               <a
@@ -510,7 +437,7 @@ export default function Home() {
           <span className="brand-mark" aria-hidden="true"><Image src="/chaos-mark.png" alt="" width={40} height={40} /></span>
           <span className="brand-copy"><b>CHAOS</b><small>DEVELOPER / MAKER</small></span>
         </a>
-        <span>© {new Date().getFullYear()} Chaosdev. Made with intention.</span>
+        <span>© {new Date().getFullYear()} Chaos</span>
         <div>
           <a href={contactLinks.github} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight size={13} />

@@ -2,15 +2,14 @@ import Image from "next/image";
 import { ArrowUpRight, Github, ArrowRight } from "lucide-react";
 import { web2Projects, web3Projects, contactLinks } from "@/components/data";
 
-export default function SelectedWork({ dark }: { dark: boolean }) {
-  const projects = dark ? web3Projects : web2Projects;
-
+export default function SelectedWork({ web3 }: { web3: boolean }) {
+  const projects = web3 ? web3Projects : web2Projects;
   return (
-    <section className={`selected-work wrap section-space ${dark ? "web3-work" : "web2-work"}`} id="work">
-      <div className="section-eyebrow"><span>01 / {dark ? "WEB3 WORK" : "WEB2 WORK"}</span><span>{dark ? "CHAIN STATE, MADE LEGIBLE" : "REAL PRODUCTS, SHIPPED FOR REAL USERS"}</span></div>
+    <section className={`selected-work wrap section-space ${web3 ? "web3-work" : "web2-work"}`} id="work">
+      <div className="section-eyebrow"><span>{web3 ? "WEB3" : "WEB2"}</span><span>PUBLIC REPOS</span></div>
       <div className="studio-section-heading">
-        <h2>{dark ? <>Protocol to product.<br /><span className="headline-accent">Onchain and usable.</span></> : <>Strategy to screen.<br /><span className="headline-accent">Built to perform.</span></>}</h2>
-        <p>{dark ? "Research, payments and market intelligence built around verifiable state." : "A launch platform, a component system and an enterprise product experience."}</p>
+        <h2>{web3 ? "Four onchain builds." : "Three product builds."}</h2>
+        <p>{web3 ? "Payments, wallet research, an address observer, and an Arc testnet ecosystem. Source is public." : "A task app, a component library, and a browser game. Source is public."}</p>
       </div>
       <div className="project-collection">
         {projects.map((project,i)=>(
@@ -31,7 +30,7 @@ export default function SelectedWork({ dark }: { dark: boolean }) {
           </article>
         ))}
       </div>
-      <a className="repo-index" href={contactLinks.github} target="_blank" rel="noreferrer"><span><Github size={21}/><span>{dark ? "More onchain experiments are in the making." : "The work continues beyond these three builds."}<small>{dark ? "Follow the protocols, research and next iterations." : "Follow the product experiments and reusable systems."}</small></span></span><span>@mrchaosdev <ArrowUpRight size={20}/></span></a>
+      <a className="repo-index" href={contactLinks.github} target="_blank" rel="noreferrer"><span><Github size={21}/><span>The rest of the public repos are on GitHub.<small>Private repos stay off this page.</small></span></span><span>@mrchaosdev <ArrowUpRight size={20}/></span></a>
     </section>
   );
 }

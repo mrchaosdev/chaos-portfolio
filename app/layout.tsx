@@ -10,9 +10,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Chaos — Web2 Products & Web3 Interfaces",
+  title: "Chaos — Web2 and Web3",
   description:
-    "Selected Web2 and Web3 work by Chaos: fullstack product systems, onchain interfaces, AI research tools and design engineering.",
+    "Public work by Chaos. Web3: ChaosPay, ProofPulse, EoS, Chaos Ecosystem. Web2: Nhịp, Chaos UI, Dlicom Attack.",
   openGraph: {
     title: "Chaos — A little chaos. A lot of craft.",
     description: "Onchain products, AI research tools and playful interfaces. Explore the projects and the code behind them.",
